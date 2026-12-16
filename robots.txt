@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guneet-s.github.io/sitemap.xml
