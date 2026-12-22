@@ -32,7 +32,7 @@
   <body>
     <main>
       <h1>Privacy policy for Snack Flip: Memory Match</h1>
-      <p>Last updated: 2026-12-22</p>
+      <p>Last updated: 2026-12-23</p>
       <p>
         Snack Flip: Memory Match ("the game") is a memory-match game for Android made and
         published on Google Play by GPS Agents ("we", "us"). This policy explains what the game
@@ -49,8 +49,10 @@
       <p>
         The game itself collects no personal data and works offline. It shows small banner ads
         from Google AdMob, and it can offer an optional ad that you choose to watch for a small
-        reward. Those ads are child-directed and non-personalised only, and the game does not use
-        the advertising ID. The shop has optional in-app purchases, which go through Google Play:
+        reward. Before version 1.7.0, those ads are child-directed and non-personalised only, and
+        the game does not use the advertising ID. From version 1.7.0, the ads are no longer
+        child-directed: they may be personalised and use the advertising ID, where Google's consent
+        rules allow it, and you can say no. The shop has optional in-app purchases, which go through Google Play:
         we never see card or payment details. If the game crashes, a crash report (what went
         wrong, the phone model and the Android and game versions) is sent to Google Firebase
         Crashlytics so we can fix it. It does not say who you are and is never used for ads. If you say yes, the game can also
@@ -72,13 +74,16 @@
         off, whether you have seen the first-play guide, whether you said yes or no to the daily
         reminder (and the day you were asked), the day the game last showed Google Play's rating
         window, and a list of the purchases already given to you (so a purchase is never given,
-        or paid, twice). If someone holds the version text on the home screen for 3 seconds, the
-        game also makes a random tester code. It is not a device ID and is used only to open a
-        locked test menu. From older versions the game also keeps your best score, your best
+        or paid, twice). From older versions the game also keeps your best score, your best
         board cleared and the Endless run you can continue: it only reads them to move your
         progress onto the level map. All of it stays on the phone only: it is never
         sent anywhere. Uninstalling the game, or clearing its data in Android settings, deletes
         it.
+      </p>
+      <!-- data-web-only: for readers still on 1.6.0 or older; the in-app page leaves it out. -->
+      <p data-web-only>
+        Versions up to 1.6.0 can also keep a random tester code on the phone; it is not a device
+        ID, it is never sent anywhere, and version 1.7.0 deletes it.
       </p>
 
       <h2>In-app purchases (Google Play)</h2>
@@ -138,22 +143,36 @@
         Reward ads are never offered on the day you first play, and the game works fully without
         them.
       </p>
+      <p>Which ads you get depends on the game version on your phone (the version is shown on the home screen):</p>
       <ul>
         <li>
-          Every ad request is marked as child-directed and as from a user under the age of
-          consent, so ads are child-directed and non-personalised only. Ads are limited to
-          content rated G (general audiences).
+          <strong>Before version 1.7.0:</strong> every ad request is marked as child-directed and
+          as from a user under the age of consent, so ads are child-directed and non-personalised
+          only. Ads are limited to content rated G (general audiences). No advertising ID is used:
+          the game removes the advertising ID permission.
         </li>
-        <li>No advertising ID is used: the game removes the advertising ID permission.</li>
         <li>
-          To show and count an ad, the Google Mobile Ads SDK may process limited device data:
-          the IP address (and the approximate location worked out from it), the device model,
-          the operating system version, the language, app information such as the app
-          version, device or other IDs (never the advertising ID), the ad views and taps, and
-          diagnostic data of the ads SDK (such as app launch time and hang rate). It is used to show and measure ads,
-          for analytics of the ads and to prevent fraud; with child-directed treatment Google
-          does not use it for personalised ads or remarketing. See Google's privacy policy at
-          policies.google.com/privacy.
+          <strong>From version 1.7.0:</strong> ad requests are no longer marked as child-directed.
+          Before the first ad, the game asks Google's consent tool whether your consent is needed
+          where you live; where it is, Google shows its own consent message, and you can say no.
+          Ads may then be personalised (based on your interests) and Google may use your device's
+          advertising ID, but only where Google's consent rules allow it. If you say no, if the
+          consent check fails, or without an answer, the ads are non-personalised. Where Google
+          says it is needed, Settings has a "Privacy choices" button to change your choice at any
+          time. Ads are limited to content rated PG (parental guidance) or lower. You can also
+          reset or delete the advertising ID, or turn off ads personalisation, in your phone's
+          Android settings (Privacy, Ads).
+        </li>
+        <li>
+          To show and count an ad, the Google Mobile Ads SDK may process device data: the IP
+          address (and the approximate location worked out from it), the device model, the
+          operating system version, the language, app information such as the app version, device
+          or other IDs (from version 1.7.0 this can include the advertising ID), the ad views and
+          taps, and diagnostic data of the ads SDK (such as app launch time and hang rate). It is
+          used to show and measure ads, for analytics of the ads and to prevent fraud, and from
+          version 1.7.0, where allowed, for personalised ads. Before version 1.7.0, with
+          child-directed treatment, Google does not use it for personalised ads or remarketing.
+          See Google's privacy policy at policies.google.com/privacy.
         </li>
         <li>Without an internet connection no ad is shown, and the whole game still works.</li>
       </ul>
@@ -238,7 +257,10 @@
           It sends no notifications from a server. The only notification is the optional daily
           reminder, which is made on your phone.
         </li>
-        <li>It uses no analytics and no tracking. Crash reports are only for fixing the game.</li>
+        <li>
+          It uses no analytics of its own. Crash reports are only for fixing the game. From
+          version 1.7.0, Google's ads may be personalised as described under "Ads".
+        </li>
         <li>It needs no account and no sign-in.</li>
       </ul>
 
@@ -263,6 +285,11 @@
         Apart from the notification question, none of these asks you anything. None of them gives
         the game access to your contacts, photos, location or files.
       </p>
+      <p>
+        From version 1.7.0 the game also has the advertising ID permission, which lets the Google
+        Mobile Ads SDK read your device's advertising ID for ads, where Google's consent rules allow
+        it. It asks you nothing; you can reset or delete the ID in Android settings.
+      </p>
 
       <h2 id="your-choices">Your choices</h2>
       <ul>
@@ -276,6 +303,12 @@
           under Google's privacy policy (policies.google.com/privacy). Crash reports are kept for
           90 days, after which Google starts deleting them; to ask for an earlier deletion, email us.
         </li>
+        <li>
+          From version 1.7.0: where Google says it is needed, "Privacy choices" in the game's
+          Settings opens Google's consent message, so you can change your ad choice at any time.
+          On any version, you can reset or delete your advertising ID and turn off ads
+          personalisation in Android settings (Privacy, Ads).
+        </li>
         <li>For any question or request about your data, or to ask for deletion, email us at the
           address below. Full steps: <a href="https://guneet-s.github.io/delete-data/">https://guneet-s.github.io/delete-data/</a></li>
       </ul>
@@ -284,10 +317,10 @@
       <p>
         The game is not directed at children, and we do not knowingly collect personal
         information from children. The game asks no one for personal information. Game progress
-        stays on the device. The game has no chat. In the current version, every ad request is
-        still child-directed and non-personalised, and the advertising ID is not used (see "Ads"
-        above). The daily reminder is off unless the player says yes, it only says that the day's
-        puzzle is ready, and it never offers anything to buy. If you believe a child has sent us
+        stays on the device. The game has no chat. Before version 1.7.0, every ad request is
+        child-directed and non-personalised; from version 1.7.0 the ads are not child-directed
+        (see "Ads" above). The daily reminder is off unless the player says yes, it only says that
+        the day's puzzle is ready, and it never offers anything to buy. If you believe a child has sent us
         personal information, for example by email, write to the address below and we will
         delete it.
       </p>
