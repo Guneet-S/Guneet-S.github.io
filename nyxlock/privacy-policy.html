@@ -8,7 +8,7 @@
   <body>
     <h1>Nyx Lock - Privacy policy</h1>
     <p>
-      Effective date: 23 December 2026. Nyx Lock is an app by GPS Agents for Android. Nyx Lock was
+      Effective date: 24 December 2026. Nyx Lock is an app by GPS Agents for Android. Nyx Lock was
       called Ghostgate Lock before 10 December 2026; this policy covers it under both names.
     </p>
 
@@ -18,6 +18,10 @@
       <li>
         Your list of locked apps, your settings, your PIN and pattern and your recovery answer stay
         on your device. We never see them and never send them anywhere.
+      </li>
+      <li>
+        From version 1.2.0 you can turn on a photo after wrong tries. It is off by default. The photos
+        stay on your device and are never sent anywhere.
       </li>
       <li>
         The app shows one small banner ad, which is non-personalised, and sends anonymous crash
@@ -53,10 +57,15 @@
         Fingerprint: the fingerprint check is done by Android itself. The app never sees or stores
         your fingerprint. It only learns whether Android said yes or no.
       </li>
+      <li>
+        Camera (from version 1.2.0): asked only when you turn on "Photo after wrong tries". Without it
+        the app never uses the camera.
+      </li>
     </ul>
     <p>
-      The app does not use your camera, microphone, contacts, messages, photos or location. It does
-      not read what is inside the apps you lock.
+      The app does not use your microphone, contacts, messages, gallery or location. It does not read
+      what is inside the apps you lock. It uses the camera only if you turn on "Photo after wrong
+      tries" (see below).
     </p>
 
     <h2>What the app stores on your device</h2>
@@ -67,6 +76,29 @@
       as the original. This save never leaves your device. Uninstalling the app or clearing its
       storage in Android settings deletes it. The app does not back up this data to the cloud.
       From version 1.1.1 Google's consent tool also keeps your ad choice on your device.
+      From version 1.2.0, if you turned on the photo option, also up to 20 photos from wrong tries.
+    </p>
+
+    <h2>Photo after wrong tries (from version 1.2.0)</h2>
+    <p>
+      On some Android versions, Settings offers this option. It is off unless you turn it on, and the
+      app explains it before Android asks for the camera. Where the option is not offered, and in
+      versions before 1.2.0, the app never uses the camera.
+    </p>
+    <p>
+      When it is on, the app takes one photo with the front camera after 3 wrong tries of the PIN or
+      pattern, and at most one more every 30 seconds while wrong tries go on. The lock screen says that
+      wrong tries may take a photo.
+    </p>
+    <p>
+      The photos are kept encrypted in the app's own storage on your device. They are never sent to us,
+      to Google or to anyone else, are not added to your gallery and are not part of any backup. At
+      most 20 are kept and each is deleted after 30 days. You see them only after your PIN, in Settings,
+      and can delete one or all at any time.
+    </p>
+    <p>
+      Turning the option off stops new photos; photos already taken stay until you delete them or 30
+      days pass. Clearing the app's storage or uninstalling the app deletes them.
     </p>
 
     <h2>Ads</h2>
