@@ -57,12 +57,14 @@
         wrong, the phone model and the Android and game versions) is sent to Google Firebase
         Crashlytics so we can fix it. It does not say who you are and is never used for ads. If you say yes, the game can also
         remind you once a day, at 5 pm, that a new Daily puzzle is ready. This reminder is made on
-        your phone and nothing is sent anywhere.
+        your phone and nothing is sent anywhere. From version 1.7.0 the game asks Google Play on your
+        phone whether a newer version is ready, and Google Play can show its own update window; the
+        game sends us nothing for it.
       </p>
 
       <h2>What the game stores</h2>
       <p>
-        The game keeps these things on your device only: your level map progress (the levels
+        The game keeps these things on your device: your level map progress (the levels
         cleared and their stars, and how many times in a row the time ran out on one level, so
         the next try can get a little extra time), your coins, the card backs and snack sets you
         own and use, your snack collection, your best scores in Time Attack, Snapshot and Order
@@ -77,9 +79,18 @@
         whether you can change your choice), and a list of the purchases already given to you (so a purchase is never given,
         or paid, twice). From older versions the game also keeps your best score, your best
         board cleared and the Endless run you can continue: it only reads them to move your
-        progress onto the level map. All of it stays on the phone only: it is never
-        sent anywhere. Uninstalling the game, or clearing its data in Android settings, deletes
-        it.
+        progress onto the level map. The game never sends any of it to us or to
+        anyone else. Uninstalling the game, or clearing its data in Android settings, deletes it from
+        the phone.
+      </p>
+      <p>
+        From version 1.7.0 the game also writes your game progress into one small file on the phone. If
+        backup is switched on in your phone's Google settings, Android may keep a copy of that one file
+        in your own Google account, and may copy it when you move to a new phone, so your progress can
+        come back after a reinstall or on a new phone. We cannot see that copy. Not in that file: the
+        answer of Google's consent tool, how many reward ads you watched today, your reminder choice,
+        the day the game last asked about an update, and anything from the ads. A copy in your Google
+        account stays there until you delete it in your Google backup settings or Google removes it.
       </p>
       <!-- data-web-only: for readers still on 1.6.0 or older; the in-app page leaves it out. -->
       <p data-web-only>
@@ -102,7 +113,8 @@
           Records of your purchases are kept by Google, under Google's privacy policy
           (policies.google.com/privacy). The game only gets a confirmation from Google Play of
           what was bought, with a purchase code. It keeps only the codes of purchases it has
-          already given, on the phone, so it never gives or charges the same purchase twice.
+          already given, on the phone and, from version 1.7.0, in the progress file described above, so
+          it never gives or charges the same purchase twice.
         </li>
         <li>
           "All skins" and "Remove ads" are checked with Google Play each time the game starts,
@@ -298,7 +310,9 @@
       <ul>
         <li>
           To delete everything the game stores on your device, uninstall the game or clear its
-          data in Android settings. We keep no copy on any server. Purchases stay linked to your
+          data in Android settings. We keep no copy on any server. From version
+          1.7.0, if your phone's Google backup is on, a copy of your game progress may be in your own
+          Google account; delete it in your Google backup settings, or switch backup off there. Purchases stay linked to your
           Google account, so "All skins" and "Remove ads" come back after a reinstall.
         </li>
         <li>
@@ -319,8 +333,8 @@
       <h2>Children</h2>
       <p>
         The game is not directed at children, and we do not knowingly collect personal
-        information from children. The game asks no one for personal information. Game progress
-        stays on the device. The game has no chat. Before version 1.7.0, every ad request is
+        information from children. The game asks no one for personal information. Game progress stays on the device and, from version 1.7.0
+        and if the phone's Google backup is on, in the player's own Google account. The game has no chat. Before version 1.7.0, every ad request is
         child-directed and non-personalised; from version 1.7.0 the ads are not child-directed
         (see "Ads" above). The daily reminder is off unless the player says yes, it only says that
         the day's puzzle is ready, and it never offers anything to buy. If you believe a child has sent us
