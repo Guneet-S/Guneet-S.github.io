@@ -73,7 +73,8 @@
         many optional reward ads you watched today, whether sound and music are switched on or
         off, whether you have seen the first-play guide, whether you said yes or no to the daily
         reminder (and the day you were asked), the day the game last showed Google Play's rating
-        window, and a list of the purchases already given to you (so a purchase is never given,
+        window, from version 1.7.0 the last answer of Google's consent tool (whether ads may be shown and
+        whether you can change your choice), and a list of the purchases already given to you (so a purchase is never given,
         or paid, twice). From older versions the game also keeps your best score, your best
         board cleared and the Endless run you can continue: it only reads them to move your
         progress onto the level map. All of it stays on the phone only: it is never
@@ -156,8 +157,10 @@
           Before the first ad, the game asks Google's consent tool whether your consent is needed
           where you live; where it is, Google shows its own consent message, and you can say no.
           Ads may then be personalised (based on your interests) and Google may use your device's
-          advertising ID, but only where Google's consent rules allow it. If you say no, if the
-          consent check fails, or without an answer, the ads are non-personalised. Where Google
+          advertising ID, but only where Google's consent rules allow it. If you say no, the ads
+          are non-personalised. The game asks for no ads until Google's consent tool allows them. If
+          that check fails or gets no answer, the last answer saved on your phone counts; if there is
+          none, no ads are shown until a later check succeeds. Where Google
           says it is needed, Settings has a "Privacy choices" button to change your choice at any
           time. Ads are limited to content rated PG (parental guidance) or lower. You can also
           reset or delete the advertising ID, or turn off ads personalisation, in your phone's
