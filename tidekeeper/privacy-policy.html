@@ -31,7 +31,9 @@
       <p>
         The game needs no account and has no server of ours. Your progress is saved on your phone. The game shows a small
         banner ad from Google AdMob and offers optional reward videos that you choose to watch; for these, Google receives
-        some device data (see "Ads"). Ads are personalised only where Google's consent rules allow it, and you can say no.
+        some device data (see "Ads"). Ads are personalised only where Google's consent rules allow it. Where Google asks for
+        your consent, you can say no in the game. Wherever you live, you can also delete the advertising ID in Android
+        settings (Privacy, Ads).
         Optional purchases go through Google Play: we never see card or payment details. If something goes wrong, a crash
         report is sent to Google Firebase Crashlytics so that we can fix it. It does not say who you are and is never
         used for ads.
@@ -44,14 +46,15 @@
         Drift Chest, the scouts' journeys and the Elder Coral's rings, with the time left on each), the day you first played, the game's own clock (so changing the phone's
         date opens nothing early), how many reward videos you watched today, the hints you have seen, the day the game
         last asked for a rating, your settings, your answer about the reminder, the last answer of Google's consent tool,
-        and a list of the purchases already given to you, so that none is given twice. Apart from your rank in a crash report,
-        the game never sends any of this to us or to anyone else. Uninstalling the game, or clearing its data in Android settings, deletes it from the phone.
+        and a list of the purchases already given to you, so that none is given twice. Apart from your rank in a crash report
+        and your ad choice, which goes to Google with each ad request, the game never sends any of this to us or to anyone else. Uninstalling the game, or clearing its data in Android settings, deletes it from the phone.
       </p>
       <p>
         The game also writes your progress into one small file on the phone. If backup is switched on in your phone's Google
         settings, Android may keep a copy of that one file in your own Google account, and may copy it when you move to a
         new phone, so that your progress can come back. We cannot see that copy. Your settings, the answer of Google's
-        consent tool and anything from the ads are not in that file. The copy stays in your Google account until you delete
+        consent tool and the data of Google's ads SDK are not in that file. It does hold how many
+        reward videos you watched that day, as part of your progress. The copy stays in your Google account until you delete
         it in your Google backup settings or Google removes it.
       </p>
 
@@ -145,7 +148,7 @@
 
       <h2>The reminder</h2>
       <p>
-        If you say yes, the game can send one quiet message when your reef has worked as long as it can and, once you
+        If you say yes, the game can send one message when your reef has worked as long as it can and, once you
         have the Drift Chest, its shelf is full: at most one a day
         and never at night. It is off until you say yes, it is made on your phone, and nothing is sent anywhere. You can turn
         it off in the game's Settings or in Android settings.
