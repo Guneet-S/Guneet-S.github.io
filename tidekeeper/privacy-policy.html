@@ -34,9 +34,9 @@
         some device data (see "Ads"). Ads are personalised only where Google's consent rules allow it. Where Google asks for
         your consent, you can say no in the game. Wherever you live, you can also delete the advertising ID in Android
         settings (Privacy, Ads).
-        Optional purchases go through Google Play: we never see card or payment details. If something goes wrong, a crash
-        report is sent to Google Firebase Crashlytics so that we can fix it. It does not say who you are and is never
-        used for ads.
+        Optional purchases go through Google Play: we never see card or payment details. If the game crashes,
+        freezes, runs out of memory or has an error, a report can be sent to Google Firebase Crashlytics so that we can fix it. That service
+        also gets a short technical note when you use the game. Neither says who you are, and neither is used for ads.
       </p>
 
       <h2>What the game stores on your phone</h2>
@@ -93,7 +93,10 @@
           It is used to show and measure ads, to prevent fraud and, where allowed, for personalised ads. See Google's privacy
           policy: policies.google.com/privacy.
         </li>
-        <li>Without an internet connection no ad is shown, and the whole game still works.</li>
+        <li>
+          Without an internet connection no new ad can load. An ad that was loaded before can still show. The whole game
+          works without a connection.
+        </li>
       </ul>
 
       <h2>Purchases (Google Play)</h2>
@@ -119,7 +122,10 @@
       <h2>Crash reports (Google Firebase Crashlytics)</h2>
       <p>
         When the game crashes or an error happens in it, it sends a report to Firebase Crashlytics, a service of Google that
-        works for us only to process these reports. We use them only to find and fix bugs.
+        works for us only to process this data. On newer Android versions it can also report that the game froze or ran out
+        of memory. Crashlytics
+        also gets a short note when you start the game, or come back to it after a long break, so that we can see how often
+        the game runs without a crash. We use all this only to find and fix bugs.
       </p>
       <ul>
         <li>
@@ -128,12 +134,21 @@
           at that moment (such as free memory).
         </li>
         <li>
+          The short note holds: random numbers and a counter for that use of the game, the time, the game version, a few
+          technical details of the running game, and one of the two random IDs named below. It holds nothing about your reef.
+        </li>
+        <li>
+          With each report and note, Google also gets the phone's maker and model, the Android version, the language, country
+          and time zone set on the phone, the kind of network and the mobile operator. Crashlytics also fetches its settings
+          from Google; for that it sends the phone model, the Android version, the game version and one of the random IDs.
+        </li>
+        <li>
           To count how many phones are affected, Crashlytics keeps two random IDs made for this game. They are not the
           advertising ID, they change when the game is reinstalled, and they are not linked to your name or your Google
           account.
         </li>
         <li>
-          Crash reports are never used for ads. The game has no Google Analytics. The reports and these IDs are kept for 90
+          Crash reports and these notes are never used for ads. The game has no Google Analytics. The crash reports and these IDs are kept for 90
           days, after which Google starts deleting them (firebase.google.com/support/privacy).
         </li>
       </ul>
@@ -156,7 +171,7 @@
 
       <h2>Permissions</h2>
       <p>
-        Internet and network state (ads, purchases, crash reports), the advertising ID (ads), purchases through Google Play,
+        Internet and network state (ads, purchases, the crash service), the advertising ID (ads), purchases through Google Play,
         and vibration. For the optional reminder: showing notifications (Android asks you first), knowing when the phone has
         restarted, and keeping it awake for a moment. Google's ads SDK also keeps the phone awake for a moment and runs short
         background tasks while it loads and counts ads. None of them gives the game access to your contacts, photos, location
