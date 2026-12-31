@@ -8,7 +8,7 @@
   <body>
     <h1>Nyx Lock - Privacy policy</h1>
     <p>
-      Effective date: 28 December 2026. Nyx Lock is an app by GPS Agents for Android. Nyx Lock was
+      Effective date: 30 December 2026. Nyx Lock is an app by GPS Agents for Android. Nyx Lock was
       called Ghostgate Lock before 10 December 2026; this policy covers it under both names.
     </p>
 
@@ -18,8 +18,14 @@
         You do not need an account. There is no sign-in and no sign-up.
       </li>
       <li>
-        Your list of locked apps, your settings, your PIN and pattern and your recovery answer stay on
-        your device. We never see them and never send them anywhere.
+        Your list of locked apps, your PIN and pattern and your recovery answer stay on your device. We
+        never see them and never send them anywhere. Your settings are kept on your device too.
+      </li>
+      <li>
+        From version 1.3.0 the app counts setup steps and days of use with Google Analytics for
+        Firebase, so we can find where setup goes wrong. This starts by itself on a new installation,
+        after the first screen has told you, and a switch in Settings turns it off. If you had the app
+        before, it stays off unless you turn it on. See Step counting below.
       </li>
       <li>
         From version 1.2.0 you can turn on a photo after wrong tries. It is off by default. The photos
@@ -69,7 +75,7 @@
         versions they are on unless you turn them off in Android's settings.
       </li>
       <li>
-        Fingerprint: a switch in the app's Settings. The check is done by Android itself. The app
+        Fingerprint: offered at the end of setup and as a switch in the app's Settings. The check is done by Android itself. The app
         never sees or stores your fingerprint. It only learns whether fingerprint unlock is set up on
         your phone, whether that has changed, and whether Android said yes or no.
       </li>
@@ -86,7 +92,7 @@
     </p>
     <p>
       Android does not ask you about the app's other permissions: internet and network state (ads,
-      Google Play, the consent check and the crash service), vibration, starting again after the phone
+      Google Play, the consent check, the crash service and step counting), vibration, starting again after the phone
       restarts, keeping the lock running in the background, and purchases through Google Play.
     </p>
     <p>
@@ -132,12 +138,16 @@
         from version 1.1.1, your ad choice, kept by Google's consent tool;
       </li>
       <li>
-        from version 1.2.0, if you turned on the photo option, photos from wrong tries.
+        from version 1.2.0, if you turned on the photo option, photos from wrong tries;
+      </li>
+      <li>
+        from version 1.3.0, whether step counting is on, the day it started, and which steps and days
+        were counted already, so nothing is counted twice.
       </li>
     </ul>
     <p>
-      We never receive this save, and the app does not back it up to the cloud or copy it to a new
-      phone. The Google parts inside the app (ads, consent, purchases and crash reports) also keep
+      We never receive this save itself (what step counting sends is listed below), and the app does not back it up to the cloud or copy it to a new
+      phone. The Google parts inside the app (ads, consent, purchases, crash reports and step counting) also keep
       small files of their own there, such as the random installation numbers named below and reports
       that are waiting to be sent. Uninstalling the app or clearing its storage in Android settings
       deletes all of it.
@@ -237,8 +247,54 @@
     <p>
       We never put your PIN, pattern, answers, photos, your list of locked apps or your name into a
       report. If the app crashes, the report also holds the technical error text as Android wrote it.
-      The app does not use Google Analytics. See Google's privacy information for Firebase at
-      firebase.google.com/support/privacy.
+      While step counting is on, a report can also carry the steps that were counted before (see Step
+      counting). See Google's privacy information for Firebase at firebase.google.com/support/privacy.
+    </p>
+
+    <h2>Step counting (from version 1.3.0)</h2>
+    <p>
+      The app uses Google Analytics for Firebase, a Google service, to count a few steps. We use the
+      counts only to see at which step of the setup people stop and whether the lock keeps running, so
+      we can improve the app.
+    </p>
+    <p>
+      When it is on. On a new installation counting starts after the first screen was shown; that
+      screen says so. Before that, the app has counting switched off. If Nyx Lock already
+      has your PIN or pattern when you update from an older version to 1.3.0 or newer, counting is
+      off until you turn it on. The switch "Count steps to improve Nyx Lock" in Settings
+      turns it off or on at any time.
+    </p>
+    <p>What the app itself counts, each at most once per installation:</p>
+    <ul>
+      <li>
+        which setup screens were shown, that a PIN or pattern was set (never which one), that you
+        opened Android's settings from a setup step and that the permission was given, that you turned
+        on fingerprint unlock at the end of setup, and that you tapped "Try it now";
+      </li>
+      <li>
+        how setup ended: the lock works, a permission is missing, or Android did not start it;
+      </li>
+      <li>
+        that the lock was running on the 2nd, 3rd and 7th day. This can be sent while the app runs in
+        the background.
+      </li>
+    </ul>
+    <p>
+      What Google's service adds by itself: the first opening, when the app is opened and how long it
+      is in front, updates of the app and of Android, that the app was removed, and that a purchase
+      was made in the app. With each count it receives a random installation number, your phone model,
+      the Android and app version, your language, and your country and rough area, worked out from your
+      internet address. We do not use the advertising ID for this, set no user ID and send no name.
+    </p>
+    <p>
+      Never counted: which apps you lock or open or how many, your PIN, pattern or answers, wrong
+      tries, photos, or anything you type.
+    </p>
+    <p>
+      When you turn the switch off, counting stops and Google's counts kept on this phone are cleared.
+      Counts already sent stay with Google for up to 14 months; they carry the random number, not your
+      name, so we cannot pick out yours. We do not link these counts to ads. How Google uses data from
+      apps that use its services: policies.google.com/technologies/partner-sites.
     </p>
 
     <h2>Purchases</h2>
@@ -269,10 +325,12 @@
     <h2 id="delete-your-data">Deleting your data</h2>
     <p>
       There is no account and no sign-in. To delete everything the app keeps on your phone, uninstall
-      it or clear its storage in Android settings. We have no copy of it.
+      it or clear its storage in Android settings. We have no copy of your locked apps, your PIN,
+      pattern, answers or photos.
     </p>
     <p>
-      What was already sent to Google is separate. Crash and error reports in Firebase Crashlytics,
+      What was already sent to Google is separate. Step counts are kept for up to 14 months (see Step
+      counting). Crash and error reports in Firebase Crashlytics,
       with the installation numbers in them, are kept for 90 days, then Google starts deleting them.
       To ask for an earlier deletion, email us; because the reports do not say who you are, we may not
       be able to find yours. The short notes on normal use and the Firebase installation ID itself are
@@ -290,6 +348,7 @@
     <p>
       Nyx Lock is not made for children under 13, and we do not knowingly collect personal information
       from children under 13. The non-personalised ad settings above are applied to every user.
+      Step counting does not ask or know your age; the switch in Settings turns it off for everyone.
     </p>
 
     <h2>Changes to this policy</h2>
