@@ -18,7 +18,11 @@
   .lead { margin: 0 0 20px; color: var(--muted); text-align: center; }
   a { color: inherit; text-decoration: none; }
   a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .all { display: block; background: var(--go); color: #1d1500; font-weight: 700; text-align: center; padding: 15px; border-radius: 14px; margin-bottom: 24px; }
+  .all { display: block; background: none; color: var(--ink); font-weight: 600; text-align: center; padding: 13px; border-radius: 14px; margin-top: 16px; border: 1px solid var(--line); }
+  .top { margin: 0 0 8px; color: var(--go); font-weight: 700; }
+  li.first a { background: var(--go); border-color: var(--go); color: #1d1500; padding: 18px 14px; }
+  li.first small { color: #4a3900; }
+  li.first img { width: 72px; height: 72px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li a { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
   img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
@@ -30,8 +34,8 @@
 <main>
   <h1>GPS Game Studio</h1>
   <p class="lead">Games and apps for Android</p>
-  <a class="all" id="all" href="https://play.google.com/store/apps/developer?id=GPS+Agents">Open Google Play</a>
-  <ul>
+  <p class="top" id="toplabel" hidden>From our newest video</p>
+  <ul id="apps">
     <li><a data-id="snackflip" href="https://play.google.com/store/apps/details?id=com.gpsagents.snackflip"><img src="../snackflip/img/icon.webp" alt=""><span><b>Snack Flip</b><small>Memory match game</small></span></a></li>
     <li><a data-id="soundsleuth" href="https://play.google.com/store/apps/details?id=com.gpsagents.soundsleuth"><img src="../soundsleuth/img/icon.webp" alt=""><span><b>Sound Sleuth</b><small>Guess the sound</small></span></a></li>
     <li><a data-id="pancakepile" href="https://play.google.com/store/apps/details?id=com.gpsagents.pancakepile"><img src="../pancakepile/img/icon.webp" alt=""><span><b>Pancake Pile</b><small>Tower stacking game</small></span></a></li>
@@ -39,26 +43,39 @@
     <li><a data-id="ghostgate" href="https://play.google.com/store/apps/details?id=com.gpsagents.ghostgate"><img src="../nyxlock/img/icon.webp" alt=""><span><b>Nyx Lock</b><small>App lock</small></span></a></li>
     <li><a data-id="bigchime" href="https://play.google.com/store/apps/details?id=com.gpsagents.bigchime"><img src="../bigchime/img/icon.webp" alt=""><span><b>BigChime</b><small>Loud reminder alarm</small></span></a></li>
   </ul>
+  <a class="all" href="https://play.google.com/store/apps/developer?id=GPS+Agents">See all on Google Play</a>
 </main>
 <script>
 // Inside other apps (Instagram) a normal link stays in their built-in browser.
-// On Android an "intent" address opens the Play Store app; without it, the normal page opens.
+// On Android an "intent" address opens the Play Store app; elsewhere the normal page opens.
 (function () {
-  if (!/Android/i.test(navigator.userAgent)) return;
+  // Which app is on top from which moment on (India time), and the name of its video.
+  var VIDEOS = [
+    ['2027-01-02T04:30', 'snackflip', 'w01'], ['2027-01-04T19:30', 'snackflip', 'w02'],
+    ['2027-01-05T19:30', 'pancakepile', 'p01'], ['2027-01-06T19:30', 'snackflip', 'w07'],
+    ['2027-01-07T19:30', 'soundsleuth', 's01'], ['2027-01-08T19:30', 'soundsleuth', 's03'],
+    ['2027-01-09T19:30', 'snackflip', 'w03'], ['2027-01-10T19:30', 'pancakepile', 'p03'],
+    ['2027-01-11T19:30', 'snackflip', 'm01']
+  ];
   var from = (/[?&]from=([a-z]{1,20})(?:&|$)/.exec(location.search) || [])[1];
-  function intent(url) {
-    return 'intent://' + url.replace('https://', '') +
-      '#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  var now = Date.now(), cur = null;
+  VIDEOS.forEach(function (v) { if (Date.parse(v[0] + ':00+05:30') <= now) cur = v; });
+  var list = document.getElementById('apps');
+  if (from && cur) {
+    var li = list.querySelector('[data-id="' + cur[1] + '"]').parentNode;
+    li.className = 'first';
+    list.insertBefore(li, list.firstChild);
+    document.getElementById('toplabel').hidden = false;
   }
+  var android = /Android/i.test(navigator.userAgent);
   document.querySelectorAll('a').forEach(function (a) {
     var url = a.getAttribute('href');
-    if (a.dataset.id && from) url += '&referrer=utm_source%3D' + from;
-    a.href = intent(url);
+    if (a.dataset.id && from) {
+      url += '&referrer=' + encodeURIComponent('utm_source=' + from + '&utm_medium=bio&utm_campaign=' + (cur ? cur[2] : 'none'));
+    }
+    a.href = !android ? url : 'intent://' + url.replace('https://', '') +
+      '#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
   });
-  // Jump once; coming back with the Back button shows the list instead of jumping again.
-  var seen = false;
-  try { seen = sessionStorage.getItem('jumped') === '1'; sessionStorage.setItem('jumped', '1'); } catch (e) {}
-  if (!seen) location.replace(document.getElementById('all').href);
 })();
 </script>
 </body>
